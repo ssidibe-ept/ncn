@@ -15,8 +15,8 @@
 * **Gestion des Parcelles & Géospatiale**
 * **Certification Immuable & Registre Blockchain**
 * **Gestion des Documents & Empreintes Numériques**
-* **Authentification, Gestion des Utilisateurs **
-* **Notification **
+* **Gestion des Utilisateurs**
+* **Notification**
 
 ---
 
@@ -72,7 +72,20 @@
   * `DocumentHashingService` : Calcule l'empreinte cryptographique SHA-256 du PDF téléversé.
   * `QRCodeGeneratorService` : Génère le QR Code unique figurant sur le certificat de propriété.
 
-### 4. Bounded Context : `Access&SecurityContext`
+### 4. Bounded Context : `Gestion des Utilisateurs`
+* **Sous-domaine :** Authentification, Utilisateurs & KYC (Generic)
+* **Entités :**
+  * **`User`** (ID, Email, PasswordHash, FullName, Status, validateBy:User)
+  * **`Role`** (ID, RoleName) ReviewedBy)
+  * **`Droit`** (ID, RoleName) ReviewedBy)
+  * **`DemandeInscription`** (ID, RoleName) ReviewedBy)
+* **Agrégats :**
+  * **`UserRole`** (id:number, user:User, role:Role, notAfter:Date, notBefore:Date)
+  * **`UserDroit`** (id:number, user:User, droit:Droit, notAfter:Date, notBefore:Date).
+* **Services du Domaine :**
+  * **`Inscription`** : (email:string, prenom:string, nom:string, roles:string[])
+
+  ### 4. Bounded Context : `AAA - Athentification - Authorization and Accounting`
 * **Sous-domaine :** Authentification, Utilisateurs & KYC (Generic)
 * **Entités :**
   * `User` (ID, Email, PasswordHash, FullName, Status)
