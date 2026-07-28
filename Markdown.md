@@ -78,12 +78,12 @@
   * **`User`** (ID, Email, PasswordHash, FullName, Status, validateBy:User)
   * **`Role`** (ID, RoleName) ReviewedBy)
   * **`Droit`** (ID, RoleName) ReviewedBy)
-  * **`DemandeInscription`** (ID, RoleName) ReviewedBy)
+  * **`DemandeInscription`** : (email:string, prenom:string, nom:string, roles:string[])
 * **Agrégats :**
   * **`UserRole`** (id:number, user:User, role:Role, notAfter:Date, notBefore:Date)
   * **`UserDroit`** (id:number, user:User, droit:Droit, notAfter:Date, notBefore:Date).
 * **Services du Domaine :**
-  * **`Inscription`** : (email:string, prenom:string, nom:string, roles:string[])
+  * `Inscription` : demande inscription,envoie code validation email, verif code validation email
 
   ### 4. Bounded Context : `AAA - Athentification - Authorization and Accounting`
 * **Sous-domaine :** Authentification, Utilisateurs & KYC (Generic)
